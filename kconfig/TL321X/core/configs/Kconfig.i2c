@@ -27,9 +27,18 @@ menuconfig TLK_I2C0
 
 if TLK_I2C0
 
+config TLK_I2C0_RESERVE_PINMUX
+    bool "Reserve pinmux"
+    default n
+    help
+        Reserve pins for i2c independently of automatic
+        peripheral configuration.
+
 menuconfig TLK_I2C0_AUTO_CONFIG
     bool "Configure automatically"
     select TLK_I2C_USE_AUTO_CONFIG
+    select TLK_I2C0_RESERVE_PINMUX
+
 
 if TLK_I2C0_AUTO_CONFIG
 
@@ -112,9 +121,18 @@ menuconfig TLK_I2C1
 
 if TLK_I2C1
 
+config TLK_I2C1_RESERVE_PINMUX
+    bool "Reserve pinmux"
+    default n
+    help
+        Reserve pins for i2c independently of automatic
+        peripheral configuration.
+
 menuconfig TLK_I2C1_AUTO_CONFIG
     bool "Configure automatically"
     select TLK_I2C_USE_AUTO_CONFIG
+    select TLK_I2C1_RESERVE_PINMUX
+
 
 if TLK_I2C1_AUTO_CONFIG
 

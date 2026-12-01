@@ -14,6 +14,7 @@
 #include "system/debug/log/tlk_log.h"
 
 #define CTRL_EP_NORMAL_PACKET_REG_VALUE 0x38
+#define CTRL_EP_ZLP_PACKET_REG_VALUE    0x18
 #define USBMAX                          32
 
 TLK_LOG_CREATE(usb_log, "USB");
@@ -232,6 +233,11 @@ void tlk_usb_ctrl_ep_prepare(void)
     tlk_usb_reg.suspend_cyc = CTRL_EP_NORMAL_PACKET_REG_VALUE;
 }
 
+void tlk_usb_ctrl_ep_prepare_zlp(void)
+{
+    tlk_usb_reg.suspend_cyc = CTRL_EP_ZLP_PACKET_REG_VALUE;
+}
+
 void tlk_usb_ctrl_ep_reset_ptr(void)
 {
     tlk_usb_reg.edp0_pointer = 0;
@@ -301,6 +307,17 @@ void tlk_usb_ep_irq_clear(enum tlk_usb_ep_en ep)
 void tlk_usb_ep_reset(unsigned int ep)
 {
     tlk_usb_reg.edps_ct[ep].value = 0;
+}
+
+void tlk_usb_ep_stall(enum tlk_usb_ep_idx ep)
+{
+    tlk_usb_reg.edps_ct_bit[ep].rd_stall = 1;
+}
+
+void tlk_usb_ep_clear_stall(enum tlk_usb_ep_idx ep)
+{
+    tlk_usb_reg.edps_ct_bit[ep].rd_stall  = 0;
+    tlk_usb_reg.edps_ct_bit[ep].set_data0 = 1;
 }
 
 void tlk_usb_ep_set_iso(enum tlk_usb_ep_idx ep, bool on)
@@ -375,7 +392,7 @@ uint16_t tlk_usb_ep_read(enum tlk_usb_ep_idx ep_id, uint8_t* buffer, uint16_t to
 
 uint16_t tlk_usb_ep_write(enum tlk_usb_ep_idx ep_id, uint8_t* buffer, uint16_t total_bytes)
 {
-    uint8_t i = 0;
+    uint16_t i = 0;
 
     if ((ep_id == TLK_USB_OUT_EP5_IDX) || (ep_id == TLK_USB_OUT_EP6_IDX))
     {

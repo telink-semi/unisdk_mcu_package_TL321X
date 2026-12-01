@@ -9,6 +9,12 @@ endchoice
 config TLK_SOC_SERIES
     default "TL321X" if TLK_SOC_SERIES_TL321X
 
+config TLK_TOOLCHAIN
+    default "andes-riscv32-v5-gcc14.2" if TLK_SOC_SERIES_TL321X
+
+config TLK_TOOLCHAIN_ZEPHYR
+    default "zephyr-riscv64-v0.17.0" if TLK_SOC_SERIES_TL321X
+
 
 if TLK_SOC_SERIES_TL321X
 

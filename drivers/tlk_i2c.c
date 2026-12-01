@@ -2,16 +2,19 @@
 #include "api/include/tlk_time.h"
 #include "core/include/tlk_clock.h"
 #include "core/include/tlk_gpio.h"
-#include "core/include/tlk_plic.h"
 #include "properties/tlk_i2c.h"
-#include "properties/tlk_plic.h"
 #include "registers/tlk_chip.h"
 #include "registers/tlk_clock.h"
 #include "registers/tlk_i2c.h"
 #include "system/debug/log/tlk_log.h"
 #include <string.h>
 
-#if TLK_IS_ENABLED(CONFIG_TLK_I2C_DMA)
+#if TLK_IS_ENABLED(CONFIG_TLK_I2C_USE_DMA) || TLK_IS_ENABLED(CONFIG_TLK_I2C0_SLAVE)
+#include "core/include/tlk_plic.h"
+#include "properties/tlk_plic.h"
+#endif
+
+#if TLK_IS_ENABLED(CONFIG_TLK_I2C_USE_DMA)
 #include "core/include/tlk_dma.h"
 #endif
 
@@ -791,6 +794,7 @@ static void tlk_i2c0_slave_write(uint8_t* buffer, uint32_t size)
 
 #endif
 
+#if TLK_IS_ENABLED(CONFIG_TLK_I2C0_DMA) || TLK_IS_ENABLED(CONFIG_TLK_I2C0_SLAVE)
 _tlk_attribute_ram_code_sec_noinline_ void tlk_i2c_irq_handle(void)
 {
 #if TLK_IS_ENABLED(CONFIG_TLK_I2C0_MASTER_DMA)
@@ -865,6 +869,7 @@ _tlk_attribute_ram_code_sec_noinline_ void tlk_i2c_irq_handle(void)
 }
 
 TLK_PLIC_ISR_REGISTER(tlk_i2c_irq_handle, UNISDK_PLIC_IRQ_NUM_I2C)
+#endif
 
 #endif
 

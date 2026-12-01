@@ -57,6 +57,11 @@ config TLK_GPIO_PORT_E
 
 endmenu
 
+config TLK_GPIO_AUTO_CONFIG
+    bool "Configure pins from pinmux automatically"
+    depends on TLK_GPIO_USE_PORT
+    help
+      Automatically configure GPIO pins based on pinmux function before main.
 
 if TLK_PM
 

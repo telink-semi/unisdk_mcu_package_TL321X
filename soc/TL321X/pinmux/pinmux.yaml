@@ -1,7 +1,7 @@
 pinmux:
   port:
     pa:
-      exclude: [adc0, jtag, sws, sdp]
+      exclude: [adc0, jtag, sws, sdp, usb]
       pins:
         p0:
         p1:
@@ -9,12 +9,16 @@ pinmux:
         p3:
         p4:
         p5:
+          exclude: all
+          include: [gpio, usb_dm]
         p6:
+          exclude: all
+          include: [gpio, usb_dp]
         p7:
           exclude: all
           include: sws
     pb:
-      exclude: [jtag, sws, sdp]
+      exclude: [jtag, sws, sdp, usb]
       pins:
         p0:
         p1:
@@ -25,7 +29,7 @@ pinmux:
         p6:
         p7:
     pc:
-      exclude: [adc0, jtag, sws, sdp]
+      exclude: [adc0, jtag, sws, sdp, usb]
       pins:
         p0:
         p1:
@@ -40,7 +44,7 @@ pinmux:
         p7:
           include: [jtag_tck, sdp_tck]
     pd:
-      exclude: [adc0, jtag, sws, sdp]
+      exclude: [adc0, jtag, sws, sdp, usb]
       pins:
         p0:
           include: [adc]
@@ -53,7 +57,7 @@ pinmux:
         p6:
         p7:
     pe:
-      exclude: [adc0, jtag, sws, sdp]
+      exclude: [adc0, jtag, sws, sdp, usb]
       pins:
         p0:
         p1:

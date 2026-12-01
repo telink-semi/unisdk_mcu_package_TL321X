@@ -1,21 +1,25 @@
 pinmux:
-  function:
+  alias:
     led:
       "0":
         depends_on: TLK_GPIO
         optional: true
+        function: gpio_output
         default: PD0
       "1":
         depends_on: TLK_GPIO
         optional: true
+        function: gpio_output
         default: PB0
       "2":
         depends_on: TLK_GPIO
         optional: true
+        function: gpio_output
         default: PB1
       "3":
         depends_on: TLK_GPIO
         optional: true
+        function: gpio_output
         default: PB2
 
     key:
@@ -35,3 +39,13 @@ pinmux:
         depends_on: TLK_GPIO
         optional: true
         default: PB7
+
+    usb:
+      dm:
+        depends_on: TLK_USB
+        function: usb_dm
+        default: PA5
+      dp:
+        depends_on: TLK_USB
+        function: usb_dp
+        default: PA6

@@ -1,9 +1,12 @@
 #include "core/include/tlk_dma.h"
 #include "common/include/tlk_init.h"
-#include "core/include/tlk_plic.h"
-#include "properties/tlk_plic.h"
 #include "registers/tlk_dma.h"
 #include "system/debug/assert/tlk_assert.h"
+
+#ifdef CONFIG_TLK_DMA_IRQ
+#include "core/include/tlk_plic.h"
+#include "properties/tlk_plic.h"
+#endif
 
 /* ==== VARIABLES ==== */
 #ifdef CONFIG_TLK_DMA_IRQ
@@ -135,6 +138,11 @@ void tlk_dma_chn_transfer_configure_ll(enum tlk_dma_chn chn, struct tlk_dma_ll_n
 void tlk_dma_chn_transfer_start(enum tlk_dma_chn chn)
 {
     tlk_dma_reg.chn[chn].control_bit.chn_en = 1;
+}
+
+void tlk_dma_chn_transfer_stop(enum tlk_dma_chn chn)
+{
+    tlk_dma_reg.chn[chn].control_bit.chn_en = 0;
 }
 
 _tlk_attribute_ram_code_sec_ void tlk_dma_chn_transfer_abort(enum tlk_dma_chn chn)

@@ -1,68 +1,47 @@
+kind: mcu
 package:
   name: TL321X
-  version: 0.1.1
+  version: 0.1.2
   vendor: Telink
   description: TL321X core (TL321X)
-  sdk: '0.4.0'
-core:
-  name: TL321X
-soc_series:
-- name: TL321X
-  socs:
-  - name: TL3218X
-    case: QFN64
-  - name: TL3219D
-    case: QFN38
-  - name: TL3218B
-    case: QFN52
-  - name: TL3218K
-    case: LGA42
-  - name: TL3218E
-    case: QFN32
-  - name: TL3218F
-    case: QFN28
-  - name: TL3215C
-    case: QFN48
-  boards:
-  - name: TL3218X_EVK
-    socs:
-    - TL3218X
+  sdk: 0.4.1
+core: TL321X
 integrity:
   packages/TL321X:
     boards/TL3218X_EVK/Kconfig.board: ac9aaba04f94e378cbcaab78594a4b36bed03af8917ac152ca721945683005a2
-    boards/TL3218X_EVK/pinmux/function.yaml: 2e5c2db7de889645c07c8c9e0b70325f6adc2a9dab563c3070dc631121e03095
-    boards/TL3218X_EVK/pinmux/layout.yaml: 5c41d916a27ba278828ff0e26c39320fd84755ee64499dcab9db1c8784c29cf6
+    boards/TL3218X_EVK/pinmux/function.yaml: a02aea8f3fdaf3590a4a10ce086c230dadaaf43523dae0c76ee6980c55cf6405
+    boards/TL3218X_EVK/pinmux/layout.yaml: c6db71addfbc599866fb4b1426251e33bf13cb6e383e2be83d60ff6d672f5db7
     drivers/errata/CMakeLists.txt: 4f84a169b743538f52969e46b6fd959b7b30ae3c9a424164da6d3b00b10d5be5
     drivers/errata/tlk_core_errata.c: 21c515916a508ee0623dade0971ba77319f63f82dfba9c473ff559304240e29d
     drivers/errata/tlk_gpio_errata.c: 2315f6a393bfde2f9e485d5ea7397b9e84efb2102ed40a67fe39c08aef90990d
     drivers/errata/tlk_wdt_errata.S: f2b427f3651b2eea2d15fe181ed04b46751cca31d6cba8c6033431b7c3910a58
-    drivers/tlk_adc.c: a4810215f8fd1c822bbc84c0fc22d64f6815e1bf5f4f21e8a0cbe8c29fc4bcc4
+    drivers/tlk_adc.c: 05b69b22997f73fff6353859193c76c548964bda4fcc0f17efda8b89e9da0b2d
     drivers/tlk_analog.c: 1f3b7ee0feadf7db2c158583250c683a7c47d46938816a79dc53169fb334a5a2
     drivers/tlk_audio.c: 21542f8cfc5ecdd07ca73935e5ff671f28fe3e2fbf9190c7cb5b191082f0ab24
     drivers/tlk_clock.c: a6035fc56f4302910b7d0b7226c1f5c0604b54c6bdabd9e722ad255a2522a53e
     drivers/tlk_debug.c: 05affcc7bb46d460d1b2eb911cbc39285e1ddc048559ba3ae92452fb29664c8d
-    drivers/tlk_dma.c: 8f153114e3cfdbe122ba99cce26995a27895bf5c1d5dc1c032a3a525d0dae54f
+    drivers/tlk_dma.c: d010bc97320e4ffe1977fd444d45212ccba04b2829bfcdf3b2c4f9f46cd71c55
     drivers/tlk_gpio.c: 9b1d448bb71b54b390a810504bd065a47d3f0980ceea835c4f75c46ae858157c
-    drivers/tlk_i2c.c: f13851b42f0fcc596b10320f8b96b3efd7d6b43f4f18078a68006542d331d1ac
+    drivers/tlk_i2c.c: 1dada0012974a7085d4e5e0d1f603594287d9a69c1a12cbf50a2f6192d20436a
     drivers/tlk_i2s.c: f1d27defcca2b574f1f1f11d57ecc8766e1dff5eae20caeed456c36aaf2724fd
-    drivers/tlk_pm.c: 8cdcd377a2ff04ed90a4e9e9e30cd522e76ff0d69b1c7f162580650375630a2a
+    drivers/tlk_pm.c: 57c96b4435233454ce57f3b54fdff2fbceb2790cbf6ba489d5bff4bbc73319a3
     drivers/tlk_power.c: 45ab3fb73e344482d28666be64427a54f96e7c251af5d8a64fb3d9d45d06f327
     drivers/tlk_random.c: a657cf139c2caa96229411d13230e0b9c084c22e09d21d5cdca05d1263b8b589
-    drivers/tlk_spi.c: c09eb700a86d7868410ff87267b15d93ce2a1e6fb689807ef8399287f2f5e800
+    drivers/tlk_spi.c: f81d323da64d45b6c47e3f4dae535244df1136689baff2e29080bdcd1d766bb0
     drivers/tlk_stimer.c: 9c0195f3e5a2e8e8df31a7a90baa8dfc8845d062e435ca2d08f02650c8eef90c
-    drivers/tlk_uart.c: 985e57fff6b238afefa8af101ea0658af53dd0218b8946bea84a7ae7ed79332a
-    drivers/tlk_usb.c: dc3d247f07058b6919b95845bdfa7610048c214c66fcc86b14a514a5d1c21e6b
+    drivers/tlk_uart.c: 6212132219bbcb7fd3918cee928838b7480876db99a28450f063973bccffb8e5
+    drivers/tlk_usb.c: 10d8c30c035dccde68f0c611af5c92af9733b7d491b3bb719d30a507bd2d8230
     drivers/tlk_watchdog.c: 1a160e03e6641422a46aa7ce673aec735f332ede090f465b01c40cefeb1d4e1d
-    kconfig/TL321X/core/api/Kconfig: fee3379121434c1fd478e8a5930381f8ba92001904967b14db4dbac6f9c6f877
+    kconfig/TL321X/core/api/Kconfig: eb6119df9ae94e103faace7ed1d3cfaf939e98bafe1a01c69925ad32b6d77b92
     kconfig/TL321X/core/api/Kconfig.zephyr: 623d6b13240932c08cb873d4973c440bce442f69de00c5ec92edddcb9399928a
     kconfig/TL321X/core/configs/Kconfig: 7684148ebae18863a9ecd5292c90fb919d19ed2eb01ebf1a1c3aaeed304897bb
-    kconfig/TL321X/core/configs/Kconfig.adc: a77b478ecd3a18dff04c1a568bf8aaf7a8a74061a679c7423f66bae7af8ffa89
+    kconfig/TL321X/core/configs/Kconfig.adc: cbf48e709d6f03d0ebb3c8ec4f7464784707c841a1bc89ef563d8ea66826723c
     kconfig/TL321X/core/configs/Kconfig.audio: 315bad6c9419f783899fe67614580a353b023fcb527eea82b23ed0173061c209
-    kconfig/TL321X/core/configs/Kconfig.common: 6ca23385f69e038302286c2d174a2692e8ee01b5f2a014173ec5c9a62f9b990c
+    kconfig/TL321X/core/configs/Kconfig.common: f90611e1ef0436d345008903415fd3c37c6bf246d136e783bb01ad3152cb288b
     kconfig/TL321X/core/configs/Kconfig.crypto: d193c778a75277d6ec072b2f12b3cb69682c5c373256828ee22ee7b458c8bf59
     kconfig/TL321X/core/configs/Kconfig.dma: 34a3a1150270de6c25e9bfc1d6b67017a9a08674b53a173a393388083541d206
-    kconfig/TL321X/core/configs/Kconfig.gpio: 37d2f4fd8eaddcd51943c61cd376622a01fca6f4c8c883510fc80e95b734d257
-    kconfig/TL321X/core/configs/Kconfig.i2c: b80fd74377bffcd7afaef9d62dca6e4fc4f3ef6870e0fba2911f37f6f7ffd9a9
+    kconfig/TL321X/core/configs/Kconfig.gpio: bded9cb5b2006db11703de890310d2288e35a80e391a70f37a1adaea426b4500
+    kconfig/TL321X/core/configs/Kconfig.i2c: a3596856c3f1b7536acfeaffb61c753d81edc013ca8ab8be2b0848a123070989
     kconfig/TL321X/core/configs/Kconfig.i2s: aebf3d14c5ab9fae5a234b7741b4872abe31b4a9eee8f582972cefd2ebd2353d
     kconfig/TL321X/core/configs/Kconfig.mtimer: 59b15051c1a977544eb5368cb9b6f2a8a60d958108083c360c97aacfbad4a959
     kconfig/TL321X/core/configs/Kconfig.plic: 02e1ced72e89ad608b8fb85ff079e2200815fa81af853751f5d8a7f90ced16df
@@ -71,25 +50,23 @@ integrity:
     kconfig/TL321X/core/configs/Kconfig.pmp: cfe058f2a20d493e5dc51c25035e1c959c2a42c549087ce40b5b71587f70e697
     kconfig/TL321X/core/configs/Kconfig.random: dee751e1456b7fc428d37fb0547f1a4bf15d9a5199f0531e1cacb35aebe069d5
     kconfig/TL321X/core/configs/Kconfig.rf: 90bf623509ad6d428f03ae5d28d4378190ac5f1dde2ec822e37511a3c27d1946
-    kconfig/TL321X/core/configs/Kconfig.spi: da72f3ec60d9b43df5846d07fe22d01d5e18179721c921ac4686fdd6923321c9
+    kconfig/TL321X/core/configs/Kconfig.spi: da416c4503e68972e17b7f16d6429cedfd2e77dddec8ab01376e453e6ce44318
     kconfig/TL321X/core/configs/Kconfig.stimer: 132b8009e987c1e6c48134af964a37c218cf7d0969ef85bc6632806b8f4579da
     kconfig/TL321X/core/configs/Kconfig.trap: e8cb7f2c95fe7db2515057e0b4659b97b8e4cee972d70a4d003f9ee35fb26e68
-    kconfig/TL321X/core/configs/Kconfig.uart: f957c7f9958ff98079943a05b5e60192d5d73668355b66effc216be7d29dc573
+    kconfig/TL321X/core/configs/Kconfig.uart: 5e6eb4de8c99ad892b5b8a7c533531235042a990ad2b0f30b0f9d6813454e5ca
     kconfig/TL321X/core/configs/Kconfig.usb: eee6881dac4ad0cef4feaf56b4b10f6ac6472143ea93f29d0047970c8fb8daff
     kconfig/TL321X/core/configs/Kconfig.wdt: 7204a765c65c77173924c896a1c0d90a3d3032e130f140925d21f3477725edd2
-    kconfig/TL321X/system/Kconfig: 12b99d6232d90953f5f0a495cd74ad5cfd8069994c450b2ba90eb385fcd8e19a
-    kconfig/TL321X/system/Kconfig.debug: 976d88c6b61970f9fb51c836221ec75ee52f53543e8f7a92b1f026339c443c54
-    kconfig/TL321X/system/Kconfig.task_planner: fc53ed2a07666897ad7f69879d33b4160ba9d4050e57e931e70a53b06ec1caf6
-    kconfig/TL321X/TL3218X_EVK/core/api/Kconfig: fee3379121434c1fd478e8a5930381f8ba92001904967b14db4dbac6f9c6f877
+    kconfig/TL321X/system/debug/log/Kconfig: f2ee6821fabc64d6bb477508eb48b17a83b8202905fab63a8080bd8bcb1988a6
+    kconfig/TL321X/TL3218X_EVK/core/api/Kconfig: eb6119df9ae94e103faace7ed1d3cfaf939e98bafe1a01c69925ad32b6d77b92
     kconfig/TL321X/TL3218X_EVK/core/api/Kconfig.zephyr: 623d6b13240932c08cb873d4973c440bce442f69de00c5ec92edddcb9399928a
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig: 7684148ebae18863a9ecd5292c90fb919d19ed2eb01ebf1a1c3aaeed304897bb
-    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.adc: a77b478ecd3a18dff04c1a568bf8aaf7a8a74061a679c7423f66bae7af8ffa89
+    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.adc: cbf48e709d6f03d0ebb3c8ec4f7464784707c841a1bc89ef563d8ea66826723c
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.audio: 315bad6c9419f783899fe67614580a353b023fcb527eea82b23ed0173061c209
-    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.common: 6ca23385f69e038302286c2d174a2692e8ee01b5f2a014173ec5c9a62f9b990c
+    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.common: f90611e1ef0436d345008903415fd3c37c6bf246d136e783bb01ad3152cb288b
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.crypto: d193c778a75277d6ec072b2f12b3cb69682c5c373256828ee22ee7b458c8bf59
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.dma: 34a3a1150270de6c25e9bfc1d6b67017a9a08674b53a173a393388083541d206
-    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.gpio: 37d2f4fd8eaddcd51943c61cd376622a01fca6f4c8c883510fc80e95b734d257
-    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.i2c: b80fd74377bffcd7afaef9d62dca6e4fc4f3ef6870e0fba2911f37f6f7ffd9a9
+    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.gpio: bded9cb5b2006db11703de890310d2288e35a80e391a70f37a1adaea426b4500
+    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.i2c: a3596856c3f1b7536acfeaffb61c753d81edc013ca8ab8be2b0848a123070989
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.i2s: aebf3d14c5ab9fae5a234b7741b4872abe31b4a9eee8f582972cefd2ebd2353d
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.mtimer: 59b15051c1a977544eb5368cb9b6f2a8a60d958108083c360c97aacfbad4a959
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.plic: 02e1ced72e89ad608b8fb85ff079e2200815fa81af853751f5d8a7f90ced16df
@@ -98,24 +75,22 @@ integrity:
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.pmp: cfe058f2a20d493e5dc51c25035e1c959c2a42c549087ce40b5b71587f70e697
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.random: dee751e1456b7fc428d37fb0547f1a4bf15d9a5199f0531e1cacb35aebe069d5
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.rf: 90bf623509ad6d428f03ae5d28d4378190ac5f1dde2ec822e37511a3c27d1946
-    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.spi: da72f3ec60d9b43df5846d07fe22d01d5e18179721c921ac4686fdd6923321c9
+    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.spi: da416c4503e68972e17b7f16d6429cedfd2e77dddec8ab01376e453e6ce44318
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.stimer: 132b8009e987c1e6c48134af964a37c218cf7d0969ef85bc6632806b8f4579da
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.trap: e8cb7f2c95fe7db2515057e0b4659b97b8e4cee972d70a4d003f9ee35fb26e68
-    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.uart: f957c7f9958ff98079943a05b5e60192d5d73668355b66effc216be7d29dc573
+    kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.uart: 5e6eb4de8c99ad892b5b8a7c533531235042a990ad2b0f30b0f9d6813454e5ca
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.usb: eee6881dac4ad0cef4feaf56b4b10f6ac6472143ea93f29d0047970c8fb8daff
     kconfig/TL321X/TL3218X_EVK/core/configs/Kconfig.wdt: 7204a765c65c77173924c896a1c0d90a3d3032e130f140925d21f3477725edd2
-    kconfig/TL321X/TL3218X_EVK/system/Kconfig: 12b99d6232d90953f5f0a495cd74ad5cfd8069994c450b2ba90eb385fcd8e19a
-    kconfig/TL321X/TL3218X_EVK/system/Kconfig.debug: 976d88c6b61970f9fb51c836221ec75ee52f53543e8f7a92b1f026339c443c54
-    kconfig/TL321X/TL3218X_EVK/system/Kconfig.task_planner: fc53ed2a07666897ad7f69879d33b4160ba9d4050e57e931e70a53b06ec1caf6
+    kconfig/TL321X/TL3218X_EVK/system/debug/log/Kconfig: f2ee6821fabc64d6bb477508eb48b17a83b8202905fab63a8080bd8bcb1988a6
     Kconfig.core: e3a4b522837255da1d787470b68aa8e895a03b9c8cb3a58daefc305fab95c587
-    libraries/libtelink-unisdk-TL321X-zephyr.a: a8ad73b089930e3ee5cacf746b5f0de742dc2724e1cb66272f6467af913c7cbe
-    libraries/libtelink-unisdk-TL321X.a: 44a3ecc099bdd887a820e9c078b7f0cfa3b5c06142aaba08d3cf9834f500ef25
+    libraries/libtelink-unisdk-TL321X-zephyr.a: 4bea529e82e916bb6e1f8d537d07fe79baf444cb68227d064e04b4edd7bd7745
+    libraries/libtelink-unisdk-TL321X.a: ed18d32c1003f1fd2461d759190877c5446d0a695e5aeecca41f8822822c62f2
     properties/tlk_adc.h: 00ded8600c012dee29b39de09b91810be590ac747a2978b3c627d87f69038794
     properties/tlk_audio.h: 626d9c4ab8a9627898539cff4475adaa2b216b45222e3799a779b0979fe18a13
     properties/tlk_chip.h: d67cbd8e0fb70a8ccdbde0a16f91eeeb68a3a15410b61dd8014f8417ee721b9b
     properties/tlk_clock.h: 7f475219e6ab42a03e57d9441dc4eb4b99e5b0dde7b3263ba3bc2e98c438c158
     properties/tlk_dma.h: 747bbbf0d136fbd2affe80d791689f8bd91a0732fb33e1c8967fa1917de0c68a
-    properties/tlk_gpio.h: bc80d737b25095aca9ae876f196b6b84b433b4d592c4921ae5149ceb2a718752
+    properties/tlk_gpio.h: 6f3a173ef920e0c8255f2d1ced9e72d5d6e50f13c363b610769cea2e0dfb7edf
     properties/tlk_i2c.h: eef2a67aa73cfb7f1e803c868e10288c9f0c55539e6f35cda8db0bf6dbcb8773
     properties/tlk_i2s.h: 6334cf137f12f596214706f76a4732e40f089572ed5d222d2907a56a4e5d13c9
     properties/tlk_jtag.h: 240837473db335b78fac9c1648bfa1f4e7f5638563d4828a8a6a0f052908470f
@@ -216,8 +191,8 @@ integrity:
     soc/TL321X/drivers/include/tlk_advanced_stimer.h: bdb9bc5acdfcfd62f63a83f1bda2909ce4e5fe7466bd4d15d6dbf74809118cdc
     soc/TL321X/drivers/include/tlk_mspi.h: f7ca70e6bd14746d7c150d64222e6317fb39f74a660d7a0591e7e3f821069248
     soc/TL321X/drivers/src/tlk_mspi.c: 5f46cd440d040fab9471028c70df9d51860aab962e1b6714e6af5c607ac784d7
-    soc/TL321X/Kconfig.soc: 5c46f44a7b8b4bdb60486adec9b3a7c08ff21516b95c3aab7b1ffc3d56d73d97
-    soc/TL321X/pinmux/function.yaml: 4b7603cab658ef8cc06b7ab2e8e36d109db671a9ef87a83cd339c8415f3deafe
+    soc/TL321X/Kconfig.soc: 961c3192d5f0eb2ad4e7afaea90a6e569a0395c5e945c20138dd5712486ce564
+    soc/TL321X/pinmux/function.yaml: 8f0abc17ba3177ac140aefaded97885181634083a9af8c338f1c2d55d8793a88
     soc/TL321X/pinmux/layout_lga42.yaml: 91f680911383ecffe74ce8e5c2aeeaf7967f87f4561e496c8c7e907ca81a3681
     soc/TL321X/pinmux/layout_qfn28.yaml: 9c88dd87176607d8dc7da6c01952b72e5e226f42ace3ae16d343acf2674ac673
     soc/TL321X/pinmux/layout_qfn32.yaml: 4ae3133cdb1032318f3dbac95a0de2614fdfd579914348a0e3658f2bbd09a8c1
@@ -225,7 +200,7 @@ integrity:
     soc/TL321X/pinmux/layout_qfn48.yaml: e74fab03101e7633f1e81430fb3a38eaa1985057e733f20a0618e86f056a8297
     soc/TL321X/pinmux/layout_qfn52.yaml: 64031d305facf29f6a0ff29e4255e3aa6df5d8511f87812bf694e5531a9ebb1e
     soc/TL321X/pinmux/layout_qfn64.yaml: 0356df9590cc97825edd8453853335ec35db7bfc0b51130d58f3941b30df2e6f
-    soc/TL321X/pinmux/pinmux.yaml: cce2f3d94cae80183de50cf0340d19ee3174d10edeb357578ed205dd3d4c2e69
+    soc/TL321X/pinmux/pinmux.yaml: 588a1a7822707bd33790749cf3df135601d1617992d8ae0dc51f444952f1c494
     soc/TL321X/pinmux/pinmux_lga42.yaml: 32e708dcaeaed14aa9ce1a4cdfbe1ad49be301d4bebcfe6b775778af05e3f2b3
     soc/TL321X/pinmux/pinmux_qfn28.yaml: cd9602c3f2479a875649f3eac853b15e6576d3dc870bdd0951ff4d5b7d1d0d8f
     soc/TL321X/pinmux/pinmux_qfn32.yaml: 0d887c306e1566de4e0eb57fcca36c6fb41e0ed2ab5bb94de6f1d9c2dcfd7f29

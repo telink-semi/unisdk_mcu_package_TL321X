@@ -33,6 +33,45 @@ _tlk_attribute_ram_code_sec_ enum tlk_pm_wakeup_source tlk_pm_get_desired_wakeup
     return tlk_pm_sleep_info.wakeup_sources;
 }
 
+/* Returns TLK_PM_SLEEP_OK if the sleep is allowed, may change the mode to the fallback one */
+_tlk_attribute_ram_code_sec_noinline_ static enum tlk_pm_sleep_status
+tlk_pm_check_allowed(enum tlk_pm_sleep_mode* mode, bool* did_fallback_to_suspend)
+{
+#if TLK_IS_ENABLED(CONFIG_TLK_PM_DEEP_SLEEP)
+    if (*mode == TLK_PM_SLEEP_MODE_DEEP_SLEEP
+#if TLK_IS_ENABLED(CONFIG_TLK_PM_RAM_RETENTION_ENABLE)
+        || *mode == TLK_PM_SLEEP_MODE_DEEP_RETENTION
+#endif
+    )
+    {
+        if (tlk_prevent_sleep())
+        {
+#if TLK_IS_ENABLED(CONFIG_TLK_PM_SUSPEND) && TLK_IS_ENABLED(CONFIG_TLK_PM_ALLOW_FALLBACK_TO_SUSPEND)
+            *did_fallback_to_suspend = true;
+            *mode                    = TLK_PM_SLEEP_MODE_SUSPEND;
+#else
+            (void) did_fallback_to_suspend;
+            return TLK_PM_SLEEP_DENIED;
+#endif
+        }
+    }
+#else
+    (void) did_fallback_to_suspend;
+#endif
+
+#if TLK_IS_ENABLED(CONFIG_TLK_PM_SUSPEND)
+    if (*mode == TLK_PM_SLEEP_MODE_SUSPEND)
+    {
+        if (tlk_prevent_suspend())
+        {
+            return TLK_PM_SLEEP_DENIED;
+        }
+    }
+#endif
+
+    return TLK_PM_SLEEP_OK;
+}
+
 /* PM driver API */
 _tlk_attribute_ram_code_sec_ enum tlk_pm_wakeup_source tlk_pm_get_wakeup_reason(void)
 {
@@ -105,7 +144,7 @@ tlk_pm_sleep(enum tlk_pm_sleep_mode mode, struct tlk_pm_sleep_tick duration_tick
 
 #if TLK_IS_ENABLED(CONFIG_TLK_PM_DEEP_SLEEP)
         case TLK_PM_SLEEP_MODE_DEEP_SLEEP:
-            if (duration_ticks.mode <
+            if (duration_ticks.ticks <
                 CONFIG_TLK_PM_DEEP_SLEEP_MIN_DURATION_MS * (duration_ticks.tick_base / 1000))
                 return TLK_PM_SLEEP_TOO_SHORT;
             break;
@@ -133,34 +172,20 @@ tlk_pm_sleep(enum tlk_pm_sleep_mode mode, struct tlk_pm_sleep_tick duration_tick
         }
     }
 
-/* Check if suspend/sleep is allowed */
-#if TLK_IS_ENABLED(CONFIG_TLK_PM_DEEP_SLEEP)
-    if (mode == TLK_PM_SLEEP_MODE_DEEP_SLEEP
-#if TLK_IS_ENABLED(CONFIG_TLK_PM_RAM_RETENTION_ENABLE)
-        || mode == TLK_PM_SLEEP_MODE_DEEP_RETENTION
-#endif
-    )
+    /*
+     * Interrupts stay disabled from the prevent checks to the end of the restore, so an interrupt
+     * can't change the prevent state after the check, and nothing runs before the restore hooks
+     * recover the system (e.g. the MTIMER). The restore hooks run with interrupts disabled as well.
+     */
+    uint32_t irq = tlk_core_interrupt_disable();
+
+    status = tlk_pm_check_allowed(&mode, &did_fallback_to_suspend);
+
+    if (status != TLK_PM_SLEEP_OK)
     {
-        if (tlk_prevent_sleep())
-        {
-#if TLK_IS_ENABLED(CONFIG_TLK_PM_SUSPEND) && TLK_IS_ENABLED(CONFIG_TLK_PM_ALLOW_FALLBACK_TO_SUSPEND)
-            did_fallback_to_suspend = true;
-            mode                    = TLK_PM_SLEEP_MODE_SUSPEND;
-#else
-            return TLK_PM_SLEEP_DENIED;
-#endif
-        }
+        tlk_core_interrupt_restore(irq);
+        return status;
     }
-#endif
-#if TLK_IS_ENABLED(CONFIG_TLK_PM_SUSPEND)
-    if (mode == TLK_PM_SLEEP_MODE_SUSPEND)
-    {
-        if (tlk_prevent_suspend())
-        {
-            return TLK_PM_SLEEP_DENIED;
-        }
-    }
-#endif
 
     /* Go sleep */
     TLK_DISABLE_BTB;
@@ -183,7 +208,6 @@ tlk_pm_sleep(enum tlk_pm_sleep_mode mode, struct tlk_pm_sleep_tick duration_tick
 
 #if TLK_IS_ENABLED(CONFIG_TLK_PM_RAM_RETENTION_ENABLE)
     case TLK_PM_SLEEP_MODE_DEEP_RETENTION:
-
         tlk_perform_before_sleep();
         tlk_context_save();
         /* In case of retention wakeup we will continue execution from here */
@@ -213,6 +237,8 @@ tlk_pm_sleep(enum tlk_pm_sleep_mode mode, struct tlk_pm_sleep_tick duration_tick
     }
 
     TLK_ENABLE_BTB;
+
+    tlk_core_interrupt_restore(irq);
 
     if (did_fallback_to_suspend)
     {

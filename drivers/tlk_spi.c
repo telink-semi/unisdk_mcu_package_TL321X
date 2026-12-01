@@ -40,6 +40,11 @@ struct tlk_spi_device tlk_spi0 = {
 /* --- config dependencies --- */
 static void tlk_gspi_set_pin_mux(struct tlk_gpio_port_pin port_pin, enum tlk_gpio_mux function)
 {
+    if (port_pin.pin == TLK_GPIO_PIN_NONE)
+    {
+        return;
+    }
+
     if (function == TLK_GPIO_MUX_GSPI_CS)
     {
         tlk_gpio_configure(port_pin.port, port_pin.pin, TLK_GPIO_INPUT_PULL_UP);
@@ -81,6 +86,29 @@ static void tlk_spi_set_io_mode(enum tlk_spi_module                       module
     tlk_spi_reg(module).control3_bit.spi_3line = is_3line;
     tlk_spi_reg(module).control1_bit.data_lane_io_mode =
         is_3line ? TLK_SPI_CONTROL1_DATA_LANE_IO_MODE_SINGLE : mode;
+}
+
+#define TLK_SPI_GET_ENABLED_IO_MODES_AS_CASE(num)                                                  \
+    case TLK_SPI##num:                                                                             \
+        enabled_io_modes =                                                                         \
+            (TLK_IS_ENABLED(CONFIG_TLK_SPI##num##_SINGLE_MODE) << TLK_SPI_SINGLE_MODE) |           \
+            (TLK_IS_ENABLED(CONFIG_TLK_SPI##num##_DUAL_MODE) << TLK_SPI_DUAL_MODE) |               \
+            (TLK_IS_ENABLED(CONFIG_TLK_SPI##num##_QUAD_MODE) << TLK_SPI_QUAD_MODE) |               \
+            (TLK_IS_ENABLED(CONFIG_TLK_SPI##num##_3LINE_MODE) << TLK_SPI_3_LINE_MODE);             \
+        break;
+
+static bool tlk_spi_io_mode_is_enabled(enum tlk_spi_module module, enum tlk_spi_io_mode io_mode)
+{
+    uint32_t enabled_io_modes = 0;
+
+    switch (module)
+    {
+        TLK_FOR_CALL(UNISDK_SPI_COUNT, TLK_SPI_GET_ENABLED_IO_MODES_AS_CASE)
+    default:
+        return false;
+    }
+
+    return ((uint32_t) io_mode <= TLK_SPI_3_LINE_MODE) && (enabled_io_modes & TLK_BIT(io_mode));
 }
 
 _tlk_attribute_ram_code_sec_ static void tlk_spi_irq_set_mask(enum tlk_spi_module     module,
@@ -243,12 +271,19 @@ enum tlk_spi_status tlk_spi_pinmux_configure(struct tlk_spi_device* dev, struct 
     tlk_gspi_set_pin_mux(mux->sck, TLK_GPIO_MUX_GSPI_SCK);
     tlk_gspi_set_pin_mux(mux->mosi, TLK_GPIO_MUX_GSPI_MOSI);
     tlk_gspi_set_pin_mux(mux->miso, TLK_GPIO_MUX_GSPI_MISO);
+    tlk_gspi_set_pin_mux(mux->io2, TLK_GPIO_MUX_GSPI_IO2);
+    tlk_gspi_set_pin_mux(mux->io3, TLK_GPIO_MUX_GSPI_IO3);
 
     return TLK_SPI_OK;
 }
 
 enum tlk_spi_status tlk_spi_master_configure(struct tlk_spi_device* dev, struct tlk_spi_config* cfg)
 {
+    if (!tlk_spi_io_mode_is_enabled(dev->module, cfg->io_mode))
+    {
+        return TLK_SPI_UNSUPPORTED;
+    }
+
     // TODO: check if pll is enabled
     tlk_reset_reg.reset1_bit.gspi    = 1;
     tlk_clock_reg.clock_en1_bit.gspi = 1;
@@ -417,6 +452,11 @@ enum tlk_spi_status tlk_spi_master_xfer(struct tlk_spi_device* dev, struct tlk_s
 
 enum tlk_spi_status tlk_spi_slave_configure(struct tlk_spi_device* dev, struct tlk_spi_config* cfg)
 {
+    if (!tlk_spi_io_mode_is_enabled(dev->module, cfg->io_mode))
+    {
+        return TLK_SPI_UNSUPPORTED;
+    }
+
     tlk_reset_reg.reset1_bit.gspi    = 1;
     tlk_clock_reg.clock_en1_bit.gspi = 1;
 

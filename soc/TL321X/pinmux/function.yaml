@@ -2,20 +2,16 @@ pinmux:
   function:
     adc:
       in:
-        depends_on: TLK_ADC_AUTO_CONFIG
+        depends_on: TLK_ADC_RESERVE_PINMUX
       diff:
-        depends_on: TLK_ADC_DIFF_MODE
-
-    critical_print:
-      tx:
-        depends_on: TLK_CRITICAL_PRINT
+        depends_on: TLK_ADC_DIFF_RESERVE_PINMUX
 
     gpio:
       output:
         depends_on: TLK_GPIO
         optional: true
         repeatable: true
-      input_pull_none:
+      input_no_pull:
         depends_on: TLK_GPIO
         optional: true
         repeatable: true
@@ -34,66 +30,66 @@ pinmux:
 
     i2c0:
       sda:
-        depends_on: TLK_I2C0_AUTO_CONFIG
+        depends_on: TLK_I2C0_RESERVE_PINMUX
       scl:
-        depends_on: TLK_I2C0_AUTO_CONFIG
+        depends_on: TLK_I2C0_RESERVE_PINMUX
 
     i2c1:
       sda:
-        depends_on: TLK_I2C1_AUTO_CONFIG
+        depends_on: TLK_I2C1_RESERVE_PINMUX
       scl:
-        depends_on: TLK_I2C1_AUTO_CONFIG
+        depends_on: TLK_I2C1_RESERVE_PINMUX
 
     # aka gspi
     spi0:
       cs:
-        depends_on: TLK_SPI0_AUTO_CONFIG
+        depends_on: TLK_SPI0_RESERVE_PINMUX
       sck:
-        depends_on: TLK_SPI0_AUTO_CONFIG
+        depends_on: TLK_SPI0_RESERVE_PINMUX
       mosi:
-        depends_on: TLK_SPI0_AUTO_CONFIG
+        depends_on: TLK_SPI0_RESERVE_PINMUX
       miso:
-        depends_on: TLK_SPI0_AUTO_CONFIG
+        depends_on: TLK_SPI0_MISO_RESERVE_PINMUX
       io2:
-        depends_on: TLK_SPI0_AC_QUAD_MODE
+        depends_on: TLK_SPI0_IO23_RESERVE_PINMUX
       io3:
-        depends_on: TLK_SPI0_AC_QUAD_MODE
+        depends_on: TLK_SPI0_IO23_RESERVE_PINMUX
 
     uart0:
       rx:
-        depends_on: TLK_UART0_AUTO_CONFIG
+        depends_on: TLK_UART0_RX_RESERVE_PINMUX
         default: PC5
       tx:
-        depends_on: TLK_UART0_AUTO_CONFIG
+        depends_on: TLK_UART0_TX_RESERVE_PINMUX
         default: PC4
       rts:
-        depends_on: TLK_UART0_FLOW_CONTROL_RTS_ON
+        depends_on: TLK_UART0_FC_RTS_RESERVE_PINMUX
       cts:
-        depends_on: TLK_UART0_FLOW_CONTROL_CTS_ON
+        depends_on: TLK_UART0_FC_CTS_RESERVE_PINMUX
 
     uart1:
       rx:
-        depends_on: TLK_UART1_AUTO_CONFIG
+        depends_on: TLK_UART1_RX_RESERVE_PINMUX
         default: PC5
       tx:
-        depends_on: TLK_UART1_AUTO_CONFIG
+        depends_on: TLK_UART1_TX_RESERVE_PINMUX
         default: PC4
       rts:
-        depends_on: TLK_UART1_FLOW_CONTROL_RTS_ON
+        depends_on: TLK_UART1_FC_RTS_RESERVE_PINMUX
       cts:
-        depends_on: TLK_UART1_FLOW_CONTROL_CTS_ON
+        depends_on: TLK_UART1_FC_CTS_RESERVE_PINMUX
 
     uart2:
       rx:
-        depends_on: TLK_UART2_AUTO_CONFIG
+        depends_on: TLK_UART2_RX_RESERVE_PINMUX
         default: PC5
       tx:
-        depends_on: TLK_UART2_AUTO_CONFIG
+        depends_on: TLK_UART2_TX_RESERVE_PINMUX
         default: PC4
       rts:
-        depends_on: TLK_UART2_FLOW_CONTROL_RTS_ON
+        depends_on: TLK_UART2_FC_RTS_RESERVE_PINMUX
       cts:
-        depends_on: TLK_UART2_FLOW_CONTROL_CTS_ON
+        depends_on: TLK_UART2_FC_CTS_RESERVE_PINMUX
 
     usb:
       dm:
@@ -123,3 +119,22 @@ pinmux:
       pin:
         depends_on: TLK_DEBUG_SWS
         default: PA7
+
+  alias:
+    debug_gpio:
+      "0":
+        depends_on: TLK_DEBUG_GPIO
+        optional: true
+        function: gpio_output
+      "1":
+        depends_on: TLK_DEBUG_GPIO
+        optional: true
+        function: gpio_output
+      "2":
+        depends_on: TLK_DEBUG_GPIO
+        optional: true
+        function: gpio_output
+      "3":
+        depends_on: TLK_DEBUG_GPIO
+        optional: true
+        function: gpio_output

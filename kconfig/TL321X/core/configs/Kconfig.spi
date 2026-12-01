@@ -20,9 +20,57 @@ menuconfig TLK_SPI0
 
 if TLK_SPI0
 
+menuconfig TLK_SPI0_RESERVE_PINMUX
+    bool "Reserve pinmux"
+    default n
+    help
+        Reserve spi pins independently of automatic peripheral configuration.
+
+config TLK_SPI0_MISO_RESERVE_PINMUX
+    bool "Reserve MISO pin"
+    default n
+    depends on TLK_SPI0_RESERVE_PINMUX
+    depends on TLK_SPI0_SINGLE_MODE || TLK_SPI0_DUAL_MODE || TLK_SPI0_QUAD_MODE
+
+config TLK_SPI0_IO23_RESERVE_PINMUX
+    bool "Reserve IO2 and IO3 pins"
+    default n
+    depends on TLK_SPI0_RESERVE_PINMUX
+    depends on TLK_SPI0_QUAD_MODE
+
+menu "IO mode selection"
+
+config TLK_SPI0_SINGLE_MODE
+    bool "Use single IO mode"
+    default y
+    help
+        Single IO mode. Uses cs, sck, mosi and miso pins.
+
+config TLK_SPI0_DUAL_MODE
+    bool "Use dual IO mode"
+    default n
+    help
+        Dual IO mode. Uses the same pins as single mode.
+
+config TLK_SPI0_QUAD_MODE
+    bool "Use quad IO mode"
+    default n
+    help
+        Quad IO mode. Additionally uses io2 and io3 pins.
+
+config TLK_SPI0_3LINE_MODE
+    bool "Use 3-line mode"
+    default n
+    help
+        3-line (half-duplex) mode. Data is transferred over a single bidirectional line, miso pin is not used.
+
+endmenu # IO mode selection
+
 config TLK_SPI0_AUTO_CONFIG
     bool "Configure automatically"
+    depends on TLK_SPI0_SINGLE_MODE || TLK_SPI0_DUAL_MODE || TLK_SPI0_QUAD_MODE || TLK_SPI0_3LINE_MODE
     select TLK_SPI_USE_AUTO_CONFIG
+    select TLK_SPI0_RESERVE_PINMUX
 
 if TLK_SPI0_AUTO_CONFIG
 
@@ -75,15 +123,23 @@ choice
 
 config TLK_SPI0_AC_IO_MODE_SINGLE
     bool "Single"
+    depends on TLK_SPI0_SINGLE_MODE
+    select TLK_SPI0_MISO_RESERVE_PINMUX
 
 config TLK_SPI0_AC_IO_MODE_DUAL
     bool "Dual"
+    depends on TLK_SPI0_DUAL_MODE
+    select TLK_SPI0_MISO_RESERVE_PINMUX
 
 config TLK_SPI0_AC_IO_MODE_QUAD
     bool "Quad"
+    depends on TLK_SPI0_QUAD_MODE
+    select TLK_SPI0_MISO_RESERVE_PINMUX
+    select TLK_SPI0_IO23_RESERVE_PINMUX
 
 config TLK_SPI0_AC_IO_MODE_3LINE
     bool "3 line"
+    depends on TLK_SPI0_3LINE_MODE
 
 endchoice
 

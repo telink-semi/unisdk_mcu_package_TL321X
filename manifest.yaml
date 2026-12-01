@@ -3,7 +3,7 @@ package:
   version: 0.1.1
   vendor: Telink
   description: TL321X core (TL321X)
-  sdk: ^0.4.0
+  sdk: '0.4.0'
 core:
   name: TL321X
 soc_series:
